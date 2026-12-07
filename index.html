@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あけびのホームページ</title>
+<style>
+  /* ===== 2000年代個人サイト風スタイル ===== */
+  body {
+    margin: 0;
+    padding: 10px 0 30px;
+    font-family: "MS Pゴシック", "MS PGothic", "ＭＳ Ｐゴシック", "Osaka", "Hiragino Kaku Gothic Pro", sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #000066;
+    background-color: #ccf2ff;
+    background-image:
+      linear-gradient(45deg, #b3e6ff 25%, transparent 25%, transparent 75%, #b3e6ff 75%),
+      linear-gradient(45deg, #b3e6ff 25%, transparent 25%, transparent 75%, #b3e6ff 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    cursor: crosshair;
+  }
+  a:link { color: #0000ff; }
+  a:visited { color: #800080; }
+  a:hover { color: #ff0066; background: #ffff99; }
+
+  #wrap { width: 760px; max-width: 96%; margin: 0 auto; }
+
+  .box {
+    background: #ffffff;
+    border: 3px ridge #6699ff;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .box h2 {
+    margin: -8px -12px 8px;
+    padding: 3px 10px;
+    font-size: 15px;
+    color: #fff;
+    background: linear-gradient(to right, #3366ff, #99ccff);
+    border-bottom: 2px solid #003399;
+    text-shadow: 1px 1px 0 #003399;
+  }
+
+  /* ヘッダー */
+  #header {
+    text-align: center;
+    background: #000033;
+    border: 4px double #ffff00;
+    margin-bottom: 8px;
+    padding: 14px 6px 10px;
+  }
+  #header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 3px;
+    background: linear-gradient(to right, #ff0000, #ff9900, #ffff00, #00cc00, #00ccff, #6633ff, #ff00ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    font-family: "HG創英角ﾎﾟｯﾌﾟ体", "HGSoeiKakupoptai", "Impact", sans-serif;
+  }
+  #header p { margin: 4px 0 0; color: #99ffff; font-size: 12px; }
+
+  .marquee-wrap {
+    background: #ffffcc;
+    border: 2px inset #999;
+    margin-bottom: 10px;
+    padding: 3px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #cc0000;
+    font-weight: bold;
+  }
+  .marquee-inner { display: inline-block; padding-left: 100%; animation: scroll 18s linear infinite; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* レイアウト */
+  #cols { display: flex; gap: 12px; align-items: flex-start; }
+  #side { width: 190px; flex-shrink: 0; }
+  #main { flex: 1; min-width: 0; }
+  @media (max-width: 640px) { #cols { flex-direction: column; } #side { width: 100%; } }
+
+  #side ul { list-style: none; margin: 0; padding: 0; }
+  #side li { margin: 3px 0; }
+  #side li a {
+    display: block; padding: 2px 6px; text-decoration: none;
+    background: #e6f0ff; border: 1px outset #99bbff; color: #003399;
+  }
+  #side li a:hover { background: #ffff99; border-style: inset; color: #ff0066; }
+  #side li a::before { content: "▶ "; font-size: 10px; color: #ff6600; }
+
+  hr.rainbow {
+    border: 0; height: 4px; margin: 10px 0;
+    background: linear-gradient(to right, #ff0000, #ff9900, #ffff00, #00cc00, #00ccff, #6633ff, #ff00ff);
+  }
+
+  /* カウンター */
+  .counter {
+    display: inline-block; background: #000; color: #00ff00;
+    font-family: "Courier New", monospace; font-size: 20px; letter-spacing: 4px;
+    padding: 2px 8px; border: 3px inset #666;
+  }
+
+  /* 更新履歴 */
+  .log { height: 130px; overflow-y: scroll; border: 2px inset #999; padding: 4px 8px; background: #fffff0; font-size: 13px; }
+  .log dt { color: #cc0000; font-weight: bold; }
+  .log dd { margin: 0 0 6px 12px; }
+
+  /* プロフィール表 */
+  table.prof { border-collapse: collapse; width: 100%; }
+  table.prof th { background: #cce0ff; width: 7em; text-align: left; font-weight: normal; }
+  table.prof th, table.prof td { border: 1px solid #6699ff; padding: 2px 8px; }
+
+  /* バナー */
+  .banner {
+    display: inline-block; width: 88px; height: 31px; line-height: 31px;
+    text-align: center; font-size: 11px; font-weight: bold; text-decoration: none;
+    border: 1px solid #000; margin: 2px; vertical-align: middle; overflow: hidden;
+  }
+  .b1 { background: linear-gradient(#ff99cc, #ff3399); color: #fff; }
+  .b2 { background: linear-gradient(#99ff99, #009933); color: #fff; }
+  .b3 { background: linear-gradient(#ffff99, #ff9900); color: #330000; }
+  .b4 { background: #000; color: #0f0; font-family: monospace; }
+  .b5 { background: repeating-linear-gradient(45deg, #ffcc00 0 8px, #000 8px 16px); color: #fff; text-shadow: 1px 1px #000, -1px -1px #000; }
+
+  /* 掲示板 */
+  #bbs-form label { display: block; margin: 3px 0; }
+  #bbs-form input[type=text], #bbs-form textarea {
+    font-family: inherit; font-size: 13px; border: 2px inset #999; width: 95%; padding: 2px;
+  }
+  #bbs-form button, .btn {
+    font-family: inherit; font-size: 13px; padding: 2px 14px;
+    border: 2px outset #ddd; background: #e8e8e8; cursor: pointer;
+  }
+  #bbs-form button:active, .btn:active { border-style: inset; }
+  .post { border-bottom: 1px dashed #6699ff; padding: 5px 0; }
+  .post .name { color: #cc0066; font-weight: bold; }
+  .post .date { color: #888; font-size: 11px; }
+
+  .construction {
+    text-align: center; padding: 4px; margin: 8px 0;
+    background: repeating-linear-gradient(45deg, #ffee00 0 14px, #222 14px 28px);
+  }
+  .construction span { background: #fff; padding: 2px 12px; font-weight: bold; color: #cc0000; border: 2px solid #000; }
+
+  #footer { text-align: center; font-size: 12px; color: #336699; }
+  .small { font-size: 11px; color: #666; }
+  .red { color: #ff0000; } .pink { color: #ff3399; } .blue { color: #0066ff; }
+  .big { font-size: 18px; }
+
+  /* 画面に舞うキラキラ */
+  .spark { position: fixed; pointer-events: none; font-size: 14px; z-index: 99; animation: fall 0.9s ease-out forwards; }
+  @keyframes fall { to { transform: translateY(24px) scale(0.2); opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <!-- ヘッダー -->
+  <div id="header">
+    <h1>☆★ あけびのホームページ ★☆</h1>
+    <p>〜 ゆるーく更新中の個人ホームページ 〜</p>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      ★☆★ ようこそお越しくださいました！ ご来訪ありがとうございます ★☆★　リンクフリー・バナーフリーです　★☆★　掲示板に足跡を残していってね！　★☆★　キリ番ゲットした方は報告お願いします！ ★☆★
+    </div>
+  </div>
+
+  <div id="cols">
+
+    <!-- サイドメニュー -->
+    <div id="side">
+      <div class="box">
+        <h2>MENU</h2>
+        <ul>
+          <li><a href="#top">TOP</a></li>
+          <li><a href="#profile">プロフィール</a></li>
+          <li><a href="#diary">日記</a></li>
+          <li><a href="#favorite">すきなもの</a></li>
+          <li><a href="#bbs">掲示板</a></li>
+          <li><a href="#links">リンク</a></li>
+        </ul>
+      </div>
+
+      <div class="box" style="text-align:center;">
+        <h2>COUNTER</h2>
+        あなたは<br>
+        <span class="counter" id="counter">000000</span><br>
+        人目の訪問者です<br>
+        <span class="small">キリ番(1000, 5000…)踏んだら報告してね</span>
+      </div>
+
+      <div class="box" style="text-align:center;">
+        <h2>TIME</h2>
+        <span id="clock" style="font-family:monospace;">--:--:--</span>
+        <hr class="rainbow">
+        <span class="small">800×600 / IE6推奨<br>（※ほかのブラウザでもOK）</span>
+      </div>
+
+      <div class="box" style="text-align:center;">
+        <h2>BANNER</h2>
+        <a class="banner b1" href="#links">ぼくの部屋</a><br>
+        <span class="small">当サイトのバナー<br>お持ち帰り自由です</span>
+      </div>
+    </div>
+
+    <!-- メイン -->
+    <div id="main">
+
+      <a id="top"></a>
+      <div class="box">
+        <h2>＊ WELCOME ＊</h2>
+        <p style="text-align:center;">
+          <span class="big"><b>ようこそ！</b></span><br>
+          ここは管理人 <b class="pink">あけび</b> の趣味ぜんぶ入りホームページです。<br>
+          日記を書いたり、すきなものを語ったり、まったり更新しています。<br>
+          ゆっくりしていってね <span class="blink red">♪</span>
+        </p>
+        <div class="construction"><span>🚧 ただいま工事中 🚧</span></div>
+        <p class="small" style="text-align:center;">※ 画像・文章の無断転載はご遠慮ください</p>
+      </div>
+
+      <div class="box">
+        <h2>＊ 更新履歴 ＊</h2>
+        <div class="log">
+          <dl>
+            <dt>2026.11.25 <span class="blink red">NEW!</span></dt>
+            <dd>ホームページを開設しました！よろしくお願いします。掲示板も設置したよ。</dd>
+          </dl>
+        </div>
+      </div>
+
+      <a id="profile"></a>
+      <div class="box">
+        <h2>＊ PROFILE ＊</h2>
+        <table class="prof">
+          <tr><th>名前</th><td>あけび くち（ハンドルネーム）</td></tr>
+          <tr><th>性別</th><td>男性</td></tr>
+          <tr><th>血液型</th><td>A型</td></tr>
+          <tr><th>住まい</th><td>雪国</td></tr>
+          <tr><th>趣味</th><td>音楽、ゲーム、散歩</td></tr>
+          <tr><th>ひとこと</th><td>のんびり屋です。仲良くしてくださいっ！</td></tr>
+        </table>
+        <p class="small">※ここの内容は、ご自分のものに書き換えてね！</p>
+      </div>
+
+      <a id="diary"></a>
+      <div class="box">
+        <h2>＊ DIARY ＊</h2>
+        <p><b class="blue">2026.11.25(水)</b> 　天気：くもり</p>
+        <p>
+          ついにホームページを作りました！！<br>
+          むかしからずっと自分のサイトを持つのが夢だったので、うれしいです。<br>
+          これから少しずつコンテンツを増やしていくので、ときどき遊びに来てください。
+        </p>
+      </div>
+
+      <a id="favorite"></a>
+      <div class="box">
+        <h2>＊ MY FAVORITE ＊</h2>
+        <ul>
+          <li><b>たべもの：</b>スパゲッティ</li>
+          <li><b>のみもの：</b>麦茶、コーラ</li>
+          <li><b>すきなこと：</b>夜ふかしでネットサーフィン</li>
+          <li><b>さいきんのブーム：</b>昔のウェブサイトをながめること</li>
+        </ul>
+      </div>
+
+      <a id="bbs"></a>
+      <div class="box">
+        <h2>＊ 掲示板 ＊</h2>
+        <form id="bbs-form">
+          <label>おなまえ：<br><input type="text" id="bbs-name" maxlength="20" placeholder="名無しさん"></label>
+          <label>メッセージ：<br><textarea id="bbs-msg" rows="3" maxlength="200"></textarea></label>
+          <button type="submit">書き込む</button>
+          <button type="button" id="bbs-clear" class="btn">全消去</button>
+        </form>
+        <p class="small">※このブラウザの中にだけ保存されます（他の人には見えません）</p>
+        <div id="bbs-list"></div>
+      </div>
+
+      <a id="links"></a>
+      <div class="box">
+        <h2>＊ LINK ＊</h2>
+        <p>リンクフリーです。バナーはご自由にお使いください。</p>
+        <p style="text-align:center;">
+          <a class="banner b1" href="#top">ぼくの部屋</a>
+          <a class="banner b2" href="#top">ゲーム部屋</a>
+          <a class="banner b3" href="#top">音楽の森</a>
+          <a class="banner b4" href="#top">>_ WEB</a>
+          <a class="banner b5" href="#top">工事中!</a>
+        </p>
+        <p class="small" style="text-align:center;">相互リンク募集中！掲示板で声をかけてね</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="footer">
+    <hr class="rainbow">
+    <p>
+      <a href="#top">▲ ページの先頭へ</a>
+    </p>
+    <p>
+      Since 2026.11.25 　　Copyright (C) あけび All Rights Reserved.<br>
+      <span class="small">このサイトに掲載されている文章・画像の無断転載・転用を禁じます</span>
+    </p>
+  </div>
+
+</div>
+
+<script>
+  // 安全にlocalStorageを使う
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  // カウンター（このブラウザでの訪問回数を元にした雰囲気カウンター）
+  (function(){
+    var base = 0;
+    var n = parseInt(lsGet('hp_counter_v2') || '0', 10) + 1;
+    lsSet('hp_counter_v2', String(n));
+    var v = String(base + n);
+    while (v.length < 6) v = '0' + v;
+    document.getElementById('counter').textContent = v;
+  })();
+
+  // 時計
+  function tick(){
+    var d = new Date(), p = function(x){ return x < 10 ? '0' + x : x; };
+    document.getElementById('clock').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  tick(); setInterval(tick, 1000);
+
+  // 掲示板
+  var posts = [];
+  try { posts = JSON.parse(lsGet('hp_bbs') || '[]'); } catch(e){ posts = []; }
+  if (!posts.length) {
+    posts = [{ name: '管理人', msg: 'ようこそ！ 書き込みおまちしてます♪', date: '2026/11/25 10:00' }];
+  }
+  function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function render(){
+    var html = '';
+    for (var i = 0; i < posts.length; i++) {
+      var p = posts[i];
+      html += '<div class="post"><span class="name">' + esc(p.name) + '</span> <span class="date">' + esc(p.date) + '</span><br>' + esc(p.msg).replace(/\n/g, '<br>') + '</div>';
+    }
+    document.getElementById('bbs-list').innerHTML = html;
+  }
+  render();
+  document.getElementById('bbs-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('bbs-name').value.trim() || '名無しさん';
+    var msg = document.getElementById('bbs-msg').value.trim();
+    if (!msg) return;
+    var d = new Date(), p = function(x){ return x < 10 ? '0' + x : x; };
+    var date = d.getFullYear() + '/' + p(d.getMonth()+1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    posts.unshift({ name: name, msg: msg, date: date });
+    posts = posts.slice(0, 50);
+    lsSet('hp_bbs', JSON.stringify(posts));
+    document.getElementById('bbs-msg').value = '';
+    render();
+  });
+  document.getElementById('bbs-clear').addEventListener('click', function(){
+    posts = [];
+    lsSet('hp_bbs', '[]');
+    render();
+  });
+
+  // マウスのキラキラ
+  var marks = ['✦','★','☆','♪','✧'];
+  var colors = ['#ff3399','#ff9900','#00ccff','#9933ff','#ffcc00'];
+  var last = 0;
+  document.addEventListener('mousemove', function(e){
+    var now = Date.now();
+    if (now - last < 60) return;
+    last = now;
+    var s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = marks[Math.floor(Math.random()*marks.length)];
+    s.style.color = colors[Math.floor(Math.random()*colors.length)];
+    s.style.left = (e.clientX + 6) + 'px';
+    s.style.top = (e.clientY + 6) + 'px';
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 900);
+  });
+</script>
+</body>
+</html>
